@@ -56,7 +56,7 @@ export default function CATFramework() {
       ref={sectionRef}
       style={{
         padding: "5rem 0",
-        background: "#FFFFFF",
+        background: "var(--bg-white)",
       }}
     >
       <div className="section-container">
@@ -69,13 +69,13 @@ export default function CATFramework() {
             transition: "all 0.6s ease",
           }}
         >
-          <p style={{ fontSize: "0.875rem", fontWeight: 600, color: "#1A73E8", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.5rem" }}>
+          <p style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--primary)", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.5rem" }}>
             Our Methodology
           </p>
           <h2 style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 800 }}>
             The <span className="gradient-text">CAT</span> Framework
           </h2>
-          <p style={{ color: "#475569", marginTop: "0.75rem", maxWidth: 650, margin: "0.75rem auto 0" }}>
+          <p style={{ color: "var(--text-muted)", marginTop: "0.75rem", maxWidth: 650, margin: "0.75rem auto 0" }}>
             Our proprietary learning methodology ensures knowledge retention and real-world application
           </p>
         </div>
@@ -145,13 +145,13 @@ export default function CATFramework() {
                   {phase.letter}
                 </div>
 
-                <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "#0F172A", marginBottom: "0.25rem" }}>
+                <h3 style={{ fontSize: "1.25rem", fontWeight: 700, color: "var(--text-dark)", marginBottom: "0.25rem" }}>
                   {phase.title}
                 </h3>
                 <p style={{ fontSize: "0.8rem", fontWeight: 600, color: phase.color, marginBottom: "1rem" }}>
                   {phase.subtitle}
                 </p>
-                <p style={{ fontSize: "0.875rem", color: "#64748B", lineHeight: 1.6, marginBottom: "1.25rem" }}>
+                <p style={{ fontSize: "0.875rem", color: "var(--text-muted)", lineHeight: 1.6, marginBottom: "1.25rem" }}>
                   {phase.description}
                 </p>
 
@@ -165,7 +165,7 @@ export default function CATFramework() {
                         justifyContent: "center",
                         gap: "0.5rem",
                         fontSize: "0.85rem",
-                        color: "#334155",
+                        color: "var(--text-body)",
                         fontWeight: 500,
                       }}
                     >

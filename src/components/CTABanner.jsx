@@ -57,7 +57,7 @@ export default function CTABanner({ onEnquireClick }) {
             alignItems: "center",
             gap: "0.5rem",
             padding: "1rem 2.5rem",
-            background: "white",
+            background: "var(--bg-white)",
             color: "#1A73E8",
             fontWeight: 700,
             fontSize: "1rem",

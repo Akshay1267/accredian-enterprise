@@ -49,7 +49,7 @@ export default function DeliveryProcess() {
       ref={sectionRef}
       style={{
         padding: "5rem 0",
-        background: "linear-gradient(180deg, #F0F7FF 0%, #F8FAFC 100%)",
+        background: "linear-gradient(180deg, var(--bg-blue-subtle) 0%, var(--bg-light) 100%)",
       }}
     >
       <div className="section-container">
@@ -62,7 +62,7 @@ export default function DeliveryProcess() {
             transition: "all 0.6s ease",
           }}
         >
-          <p style={{ fontSize: "0.875rem", fontWeight: 600, color: "#1A73E8", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.5rem" }}>
+          <p style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--primary)", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.5rem" }}>
             How It Works
           </p>
           <h2 style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 800 }}>
@@ -136,11 +136,11 @@ export default function DeliveryProcess() {
                   {step.icon}
                 </div>
 
-                <h3 style={{ fontSize: "1.15rem", fontWeight: 700, color: "#0F172A", marginBottom: "0.75rem" }}>
+                <h3 style={{ fontSize: "1.15rem", fontWeight: 700, color: "var(--text-dark)", marginBottom: "0.75rem" }}>
                   {step.title}
                 </h3>
 
-                <p style={{ fontSize: "0.9rem", color: "#64748B", lineHeight: 1.7 }}>
+                <p style={{ fontSize: "0.9rem", color: "var(--text-muted)", lineHeight: 1.7 }}>
                   {step.description}
                 </p>
               </div>

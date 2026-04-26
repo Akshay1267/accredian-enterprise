@@ -56,7 +56,7 @@ export default function CourseSegmentation() {
       ref={sectionRef}
       style={{
         padding: "5rem 0",
-        background: "#FFFFFF",
+        background: "var(--bg-white)",
       }}
     >
       <div className="section-container">
@@ -69,13 +69,13 @@ export default function CourseSegmentation() {
             transition: "all 0.6s ease",
           }}
         >
-          <p style={{ fontSize: "0.875rem", fontWeight: 600, color: "#1A73E8", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.5rem" }}>
+          <p style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--primary)", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.5rem" }}>
             Flexible Learning Paths
           </p>
           <h2 style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 800 }}>
             Course <span className="gradient-text">Segmentation</span>
           </h2>
-          <p style={{ color: "#475569", marginTop: "0.75rem", maxWidth: 600, margin: "0.75rem auto 0" }}>
+          <p style={{ color: "var(--text-muted)", marginTop: "0.75rem", maxWidth: 600, margin: "0.75rem auto 0" }}>
             Multiple ways to structure training that fits your organization
           </p>
         </div>
@@ -115,12 +115,12 @@ export default function CourseSegmentation() {
               <div style={{ paddingLeft: "0.75rem" }}>
                 <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", marginBottom: "1rem" }}>
                   <span style={{ fontSize: "1.5rem" }}>{seg.icon}</span>
-                  <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "#0F172A" }}>
+                  <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "var(--text-dark)" }}>
                     {seg.title}
                   </h3>
                 </div>
 
-                <p style={{ fontSize: "0.875rem", color: "#64748B", lineHeight: 1.6, marginBottom: "1rem" }}>
+                <p style={{ fontSize: "0.875rem", color: "var(--text-muted)", lineHeight: 1.6, marginBottom: "1rem" }}>
                   {seg.description}
                 </p>
 
@@ -133,7 +133,7 @@ export default function CourseSegmentation() {
                         alignItems: "center",
                         gap: "0.5rem",
                         fontSize: "0.8rem",
-                        color: "#475569",
+                        color: "var(--text-muted)",
                       }}
                     >
                       <div

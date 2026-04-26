@@ -9,7 +9,7 @@ const stats = [
     label: "Professionals Transitioned",
     icon: "👥",
     color: "#1A73E8",
-    bgColor: "#EBF5FF",
+    bgColor: "var(--bg-blue-card)",
   },
   {
     value: 200,
@@ -17,7 +17,7 @@ const stats = [
     label: "Corporate Training Sessions",
     icon: "🏢",
     color: "#059669",
-    bgColor: "#ECFDF5",
+    bgColor: "var(--stat-green-bg)",
   },
   {
     value: 5000,
@@ -25,7 +25,7 @@ const stats = [
     label: "Active Learners",
     icon: "📚",
     color: "#D97706",
-    bgColor: "#FEF3C7",
+    bgColor: "var(--stat-amber-bg)",
   },
 ];
 
@@ -111,7 +111,7 @@ function StatCard({ stat, index, isVisible }) {
       <p
         style={{
           fontSize: "0.95rem",
-          color: "#475569",
+          color: "var(--text-muted)",
           fontWeight: 500,
         }}
       >
@@ -162,7 +162,7 @@ export default function Stats() {
             style={{
               fontSize: "0.875rem",
               fontWeight: 600,
-              color: "#1A73E8",
+              color: "var(--primary)",
               textTransform: "uppercase",
               letterSpacing: "0.05em",
               marginBottom: "0.5rem",

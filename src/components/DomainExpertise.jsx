@@ -51,7 +51,7 @@ export default function DomainExpertise() {
     <section
       style={{
         padding: "5rem 0",
-        background: "#FFFFFF",
+        background: "var(--bg-white)",
       }}
       ref={sectionRef}
     >
@@ -69,7 +69,7 @@ export default function DomainExpertise() {
             style={{
               fontSize: "0.875rem",
               fontWeight: 600,
-              color: "#1A73E8",
+              color: "var(--primary)",
               textTransform: "uppercase",
               letterSpacing: "0.05em",
               marginBottom: "0.5rem",
@@ -95,8 +95,8 @@ export default function DomainExpertise() {
               style={{
                 borderRadius: "var(--radius-lg)",
                 overflow: "hidden",
-                background: "white",
-                border: "1px solid #E2E8F0",
+                background: "var(--bg-white)",
+                border: "1px solid var(--border-light)",
                 transition: "all 0.4s ease",
                 cursor: "pointer",
                 opacity: isVisible ? 1 : 0,
@@ -105,7 +105,7 @@ export default function DomainExpertise() {
               }}
               onMouseEnter={(e) => {
                 e.currentTarget.style.transform = "translateY(-8px)";
-                e.currentTarget.style.boxShadow = "0 20px 40px rgba(0,0,0,0.1)";
+                e.currentTarget.style.boxShadow = "var(--shadow-lg)";
               }}
               onMouseLeave={(e) => {
                 e.currentTarget.style.transform = "translateY(0)";
@@ -142,7 +142,7 @@ export default function DomainExpertise() {
                   style={{
                     fontSize: "1.25rem",
                     fontWeight: 700,
-                    color: "#0F172A",
+                    color: "var(--text-dark)",
                     marginBottom: "0.75rem",
                   }}
                 >
@@ -152,7 +152,7 @@ export default function DomainExpertise() {
                 <p
                   style={{
                     fontSize: "0.9rem",
-                    color: "#64748B",
+                    color: "var(--text-muted)",
                     lineHeight: 1.7,
                     marginBottom: "1.25rem",
                   }}
@@ -168,8 +168,8 @@ export default function DomainExpertise() {
                         padding: "0.3rem 0.75rem",
                         fontSize: "0.75rem",
                         fontWeight: 500,
-                        color: "#1A73E8",
-                        background: "#EBF5FF",
+                        color: "var(--primary)",
+                        background: "var(--bg-blue-card)",
                         borderRadius: "var(--radius-full)",
                       }}
                     >

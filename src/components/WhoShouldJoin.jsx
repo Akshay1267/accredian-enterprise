@@ -52,7 +52,7 @@ export default function WhoShouldJoin() {
       ref={sectionRef}
       style={{
         padding: "5rem 0",
-        background: "linear-gradient(180deg, #F8FAFC 0%, #F0F7FF 100%)",
+        background: "linear-gradient(180deg, var(--bg-light) 0%, var(--bg-blue-subtle) 100%)",
       }}
     >
       <div className="section-container">
@@ -65,7 +65,7 @@ export default function WhoShouldJoin() {
             transition: "all 0.6s ease",
           }}
         >
-          <p style={{ fontSize: "0.875rem", fontWeight: 600, color: "#1A73E8", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.5rem" }}>
+          <p style={{ fontSize: "0.875rem", fontWeight: 600, color: "var(--primary)", textTransform: "uppercase", letterSpacing: "0.05em", marginBottom: "0.5rem" }}>
             For Every Role
           </p>
           <h2 style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 800 }}>
@@ -96,7 +96,7 @@ export default function WhoShouldJoin() {
                   width: 72,
                   height: 72,
                   borderRadius: "50%",
-                  background: "linear-gradient(135deg, #EBF5FF, #DBEAFE)",
+                  background: "linear-gradient(135deg, var(--bg-blue-card), var(--bg-blue-card))",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
@@ -111,7 +111,7 @@ export default function WhoShouldJoin() {
                 style={{
                   fontSize: "1.1rem",
                   fontWeight: 700,
-                  color: "#0F172A",
+                  color: "var(--text-dark)",
                   marginBottom: "0.75rem",
                 }}
               >
@@ -121,7 +121,7 @@ export default function WhoShouldJoin() {
               <p
                 style={{
                   fontSize: "0.875rem",
-                  color: "#64748B",
+                  color: "var(--text-muted)",
                   lineHeight: 1.6,
                   marginBottom: "1rem",
                 }}
@@ -135,8 +135,8 @@ export default function WhoShouldJoin() {
                   padding: "0.3rem 0.75rem",
                   fontSize: "0.75rem",
                   fontWeight: 600,
-                  color: "#1A73E8",
-                  background: "#EBF5FF",
+                  color: "var(--primary)",
+                  background: "var(--bg-blue-card)",
                   borderRadius: "var(--radius-full)",
                 }}
               >

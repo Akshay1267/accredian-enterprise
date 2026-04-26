@@ -8,28 +8,28 @@ const categories = [
     title: "Tech & Data",
     programs: ["Data Science", "Machine Learning", "Cloud Computing", "Cyber Security"],
     color: "#1A73E8",
-    bgGradient: "linear-gradient(135deg, #EBF5FF, #DBEAFE)",
+    bgGradient: "linear-gradient(135deg, var(--bg-blue-card), var(--bg-blue-card))",
   },
   {
     icon: "⚙️",
     title: "Operations",
     programs: ["Supply Chain", "Six Sigma", "Process Optimization", "Quality Management"],
     color: "#059669",
-    bgGradient: "linear-gradient(135deg, #ECFDF5, #D1FAE5)",
+    bgGradient: "linear-gradient(135deg, var(--cat-ops-bg), var(--cat-ops-bg2))",
   },
   {
     icon: "📱",
     title: "Digital",
     programs: ["Digital Marketing", "Growth Hacking", "SEO/SEM", "Content Strategy"],
     color: "#7C3AED",
-    bgGradient: "linear-gradient(135deg, #F5F3FF, #EDE9FE)",
+    bgGradient: "linear-gradient(135deg, var(--cat-digi-bg), var(--cat-digi-bg2))",
   },
   {
     icon: "🏦",
     title: "Fintech",
     programs: ["Blockchain", "Digital Payments", "Risk Analytics", "RegTech"],
     color: "#D97706",
-    bgGradient: "linear-gradient(135deg, #FFFBEB, #FEF3C7)",
+    bgGradient: "linear-gradient(135deg, var(--cat-fin-bg), var(--cat-fin-bg2))",
   },
 ];
 
@@ -74,7 +74,7 @@ export default function ProgramCategories() {
             style={{
               fontSize: "0.875rem",
               fontWeight: 600,
-              color: "#1A73E8",
+              color: "var(--primary)",
               textTransform: "uppercase",
               letterSpacing: "0.05em",
               marginBottom: "0.5rem",
@@ -85,7 +85,7 @@ export default function ProgramCategories() {
           <h2 style={{ fontSize: "clamp(1.75rem, 3vw, 2.5rem)", fontWeight: 800 }}>
             Program <span className="gradient-text">Categories</span>
           </h2>
-          <p style={{ color: "#475569", marginTop: "0.75rem", maxWidth: 600, margin: "0.75rem auto 0" }}>
+          <p style={{ color: "var(--text-muted)", marginTop: "0.75rem", maxWidth: 600, margin: "0.75rem auto 0" }}>
             Comprehensive training across key business domains
           </p>
         </div>
@@ -124,7 +124,7 @@ export default function ProgramCategories() {
                     width: 48,
                     height: 48,
                     borderRadius: "var(--radius-md)",
-                    background: "white",
+                    background: "var(--bg-white)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
@@ -155,7 +155,7 @@ export default function ProgramCategories() {
                       alignItems: "center",
                       gap: "0.75rem",
                       padding: "0.6rem 0",
-                      borderBottom: "1px solid #F1F5F9",
+                      borderBottom: "1px solid var(--border-light)",
                     }}
                   >
                     <svg
@@ -180,7 +180,7 @@ export default function ProgramCategories() {
                         opacity="0.3"
                       />
                     </svg>
-                    <span style={{ fontSize: "0.9rem", color: "#334155", fontWeight: 500 }}>
+                    <span style={{ fontSize: "0.9rem", color: "var(--text-body)", fontWeight: 500 }}>
                       {program}
                     </span>
                   </div>

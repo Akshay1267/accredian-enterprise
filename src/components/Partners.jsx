@@ -3,17 +3,19 @@
 import { useEffect, useRef, useState } from "react";
 
 const partners = [
-  { name: "Reliance", color: "#0F3C8D" },
-  { name: "HCL Tech", color: "#006BB6" },
-  { name: "IBM", color: "#054ADA" },
-  { name: "CRIF", color: "#E31937" },
-  { name: "ADP", color: "#D0271D" },
-  { name: "Bayer", color: "#10857F" },
-  { name: "Infosys", color: "#007CC3" },
-  { name: "Wipro", color: "#341C53" },
+  { name: "Reliance", color: "#0F3C8D", logo: "https://logo.clearbit.com/ril.com" },
+  { name: "HCL Tech", color: "#006BB6", logo: "https://logo.clearbit.com/hcltech.com" },
+  { name: "IBM", color: "#054ADA", logo: "https://logo.clearbit.com/ibm.com" },
+  { name: "CRIF", color: "#E31937", logo: "https://logo.clearbit.com/crif.com" },
+  { name: "ADP", color: "#D0271D", logo: "https://logo.clearbit.com/adp.com" },
+  { name: "Bayer", color: "#10857F", logo: "https://logo.clearbit.com/bayer.com" },
+  { name: "Infosys", color: "#007CC3", logo: "https://logo.clearbit.com/infosys.com" },
+  { name: "Wipro", color: "#341C53", logo: "https://logo.clearbit.com/wipro.com" },
 ];
 
 function PartnerLogo({ partner, index, isVisible }) {
+  const [imgError, setImgError] = useState(false);
+
   return (
     <div
       style={{
@@ -21,9 +23,9 @@ function PartnerLogo({ partner, index, isVisible }) {
         alignItems: "center",
         justifyContent: "center",
         padding: "1.5rem 2rem",
-        background: "white",
+        background: "var(--bg-white)",
         borderRadius: "var(--radius-md)",
-        border: "1px solid #E2E8F0",
+        border: "1px solid var(--border-light)",
         transition: "all 0.3s ease",
         cursor: "pointer",
         opacity: isVisible ? 1 : 0,
@@ -31,13 +33,13 @@ function PartnerLogo({ partner, index, isVisible }) {
         transitionDelay: `${index * 0.08}s`,
       }}
       onMouseEnter={(e) => {
-        e.currentTarget.style.boxShadow = "0 8px 25px rgba(0,0,0,0.08)";
+        e.currentTarget.style.boxShadow = "var(--shadow-md)";
         e.currentTarget.style.borderColor = partner.color;
         e.currentTarget.style.transform = "translateY(-4px) scale(1.02)";
       }}
       onMouseLeave={(e) => {
         e.currentTarget.style.boxShadow = "none";
-        e.currentTarget.style.borderColor = "#E2E8F0";
+        e.currentTarget.style.borderColor = "var(--border-light)";
         e.currentTarget.style.transform = "translateY(0) scale(1)";
       }}
     >
@@ -48,27 +50,44 @@ function PartnerLogo({ partner, index, isVisible }) {
           gap: "0.75rem",
         }}
       >
-        <div
-          style={{
-            width: 40,
-            height: 40,
-            borderRadius: "var(--radius-sm)",
-            background: `linear-gradient(135deg, ${partner.color}15, ${partner.color}25)`,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontWeight: 800,
-            fontSize: "1.1rem",
-            color: partner.color,
-          }}
-        >
-          {partner.name.charAt(0)}
-        </div>
+        {/* Company Logo */}
+        {!imgError ? (
+          <img
+            src={partner.logo}
+            alt={`${partner.name} logo`}
+            width={36}
+            height={36}
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: "var(--radius-sm)",
+              objectFit: "contain",
+            }}
+            onError={() => setImgError(true)}
+          />
+        ) : (
+          <div
+            style={{
+              width: 36,
+              height: 36,
+              borderRadius: "var(--radius-sm)",
+              background: `linear-gradient(135deg, ${partner.color}15, ${partner.color}25)`,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontWeight: 800,
+              fontSize: "1.1rem",
+              color: partner.color,
+            }}
+          >
+            {partner.name.charAt(0)}
+          </div>
+        )}
         <span
           style={{
             fontWeight: 600,
             fontSize: "1rem",
-            color: "#334155",
+            color: "var(--text-body)",
           }}
         >
           {partner.name}
@@ -102,7 +121,7 @@ export default function Partners() {
       ref={sectionRef}
       style={{
         padding: "5rem 0",
-        background: "#FFFFFF",
+        background: "var(--bg-white)",
       }}
     >
       <div className="section-container">
@@ -119,7 +138,7 @@ export default function Partners() {
             style={{
               fontSize: "0.875rem",
               fontWeight: 600,
-              color: "#1A73E8",
+              color: "var(--primary)",
               textTransform: "uppercase",
               letterSpacing: "0.05em",
               marginBottom: "0.5rem",
@@ -132,7 +151,7 @@ export default function Partners() {
           </h2>
           <p
             style={{
-              color: "#475569",
+              color: "var(--text-muted)",
               marginTop: "0.75rem",
               maxWidth: 600,
               margin: "0.75rem auto 0",

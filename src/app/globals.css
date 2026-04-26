@@ -26,6 +26,65 @@
   --transition-fast: 150ms ease;
   --transition-base: 250ms ease;
   --transition-smooth: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Dark-mode aware colors for stat card backgrounds */
+  --stat-green-bg: #ECFDF5;
+  --stat-amber-bg: #FEF3C7;
+  --cat-ops-bg: #ECFDF5;
+  --cat-ops-bg2: #D1FAE5;
+  --cat-digi-bg: #F5F3FF;
+  --cat-digi-bg2: #EDE9FE;
+  --cat-fin-bg: #FFFBEB;
+  --cat-fin-bg2: #FEF3C7;
+
+  /* Glass effect */
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(255, 255, 255, 0.3);
+
+  /* Navbar */
+  --navbar-scrolled-bg: rgba(255,255,255,0.95);
+  --navbar-scrolled-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  --navbar-scrolled-border: rgba(226,232,240,0.6);
+  --navbar-link-color: #475569;
+  --navbar-link-alt: #334155;
+  --navbar-toggle-bg: rgba(255,255,255,0.8);
+}
+
+.dark {
+  --text-dark: #E8ECF1;
+  --text-body: #A8B5C8;
+  --text-muted: #7889A0;
+  --bg-light: #0C1322;
+  --bg-white: #111827;
+  --bg-blue-subtle: #0C1322;
+  --bg-blue-card: rgba(30, 58, 138, 0.35);
+  --border-light: #1E293B;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.4);
+  --shadow-md: 0 4px 14px rgba(0,0,0,0.35);
+  --shadow-lg: 0 10px 30px rgba(0,0,0,0.45);
+  --shadow-xl: 0 20px 50px rgba(0,0,0,0.55);
+
+  /* Stat/category background adjustments */
+  --stat-green-bg: rgba(5, 150, 105, 0.12);
+  --stat-amber-bg: rgba(217, 119, 6, 0.12);
+  --cat-ops-bg: rgba(5, 150, 105, 0.1);
+  --cat-ops-bg2: rgba(5, 150, 105, 0.18);
+  --cat-digi-bg: rgba(124, 58, 237, 0.1);
+  --cat-digi-bg2: rgba(124, 58, 237, 0.18);
+  --cat-fin-bg: rgba(217, 119, 6, 0.1);
+  --cat-fin-bg2: rgba(217, 119, 6, 0.18);
+
+  /* Glass effect */
+  --glass-bg: rgba(17, 24, 39, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.06);
+
+  /* Navbar */
+  --navbar-scrolled-bg: rgba(17, 24, 39, 0.92);
+  --navbar-scrolled-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  --navbar-scrolled-border: rgba(30, 41, 59, 0.8);
+  --navbar-link-color: #A8B5C8;
+  --navbar-link-alt: #CBD5E1;
+  --navbar-toggle-bg: rgba(30, 41, 59, 0.8);
 }
 
 /* ===== Global Reset & Base ===== */
@@ -151,6 +210,13 @@ h1, h2, h3, h4, h5, h6 {
   to { opacity: 1; transform: scale(1); }
 }
 
+@keyframes toastSlideUp {
+  0% { transform: translateY(100px); opacity: 0; }
+  10% { transform: translateY(0); opacity: 1; }
+  90% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(100px); opacity: 0; }
+}
+
 /* ===== Animation Utility Classes ===== */
 .animate-fade-in-up {
   animation: fadeInUp 0.6s var(--transition-smooth) forwards;
@@ -258,14 +324,61 @@ h1, h2, h3, h4, h5, h6 {
 .card:hover {
   transform: translateY(-4px);
   box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
+}
+
+/* ===== Spotlight Effect ===== */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+    600px circle at var(--mouse-x) var(--mouse-y),
+    rgba(26, 115, 232, 0.1),
+    transparent 40%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.dark .spotlight-card::before {
+  background: radial-gradient(
+    600px circle at var(--mouse-x) var(--mouse-y),
+    rgba(96, 165, 250, 0.08),
+    transparent 40%
+  );
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.spotlight-content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Toast Animation Class ===== */
+.toast-animation {
+  animation: toastSlideUp 4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
 }
 
 /* ===== Glass Effect ===== */
 .glass {
-  background: rgba(255, 255, 255, 0.75);
+  background: var(--glass-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--glass-border);
 }
 
 /* ===== Scrollbar ===== */

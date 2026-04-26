@@ -1,21 +1,27 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import Stats from "@/components/Stats";
-import Partners from "@/components/Partners";
-import AccredianEdge from "@/components/AccredianEdge";
-import DomainExpertise from "@/components/DomainExpertise";
-import ProgramCategories from "@/components/ProgramCategories";
-import CourseSegmentation from "@/components/CourseSegmentation";
-import WhoShouldJoin from "@/components/WhoShouldJoin";
-import CATFramework from "@/components/CATFramework";
-import DeliveryProcess from "@/components/DeliveryProcess";
-import Testimonials from "@/components/Testimonials";
-import CTABanner from "@/components/CTABanner";
-import LeadCaptureForm from "@/components/LeadCaptureForm";
-import Footer from "@/components/Footer";
+import ScrollProgress from "@/components/ScrollProgress";
+import BackToTop from "@/components/BackToTop";
+
+// Lazy-load below-fold components for faster initial page load
+const Stats = dynamic(() => import("@/components/Stats"));
+const Partners = dynamic(() => import("@/components/Partners"));
+const AccredianEdge = dynamic(() => import("@/components/AccredianEdge"));
+const DomainExpertise = dynamic(() => import("@/components/DomainExpertise"));
+const ProgramCategories = dynamic(() => import("@/components/ProgramCategories"));
+const CourseSegmentation = dynamic(() => import("@/components/CourseSegmentation"));
+const WhoShouldJoin = dynamic(() => import("@/components/WhoShouldJoin"));
+const CATFramework = dynamic(() => import("@/components/CATFramework"));
+const DeliveryProcess = dynamic(() => import("@/components/DeliveryProcess"));
+const Testimonials = dynamic(() => import("@/components/Testimonials"));
+const FAQ = dynamic(() => import("@/components/FAQ"));
+const CTABanner = dynamic(() => import("@/components/CTABanner"));
+const LeadCaptureForm = dynamic(() => import("@/components/LeadCaptureForm"));
+const Footer = dynamic(() => import("@/components/Footer"));
 
 export default function Home() {
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -25,6 +31,7 @@ export default function Home() {
 
   return (
     <>
+      <ScrollProgress />
       <Navbar onEnquireClick={openForm} />
       <main>
         <Hero onEnquireClick={openForm} />
@@ -38,9 +45,11 @@ export default function Home() {
         <CATFramework />
         <DeliveryProcess />
         <Testimonials />
+        <FAQ />
         <CTABanner onEnquireClick={openForm} />
       </main>
       <Footer />
+      <BackToTop />
       <LeadCaptureForm isOpen={isFormOpen} onClose={closeForm} />
     </>
   );

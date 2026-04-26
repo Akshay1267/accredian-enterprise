@@ -1,9 +1,43 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState, useMemo } from "react";
+
+function useTypingEffect(words, typingSpeed = 100, deletingSpeed = 60, pauseTime = 2000) {
+  const [text, setText] = useState("");
+  const [wordIndex, setWordIndex] = useState(0);
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const currentWord = words[wordIndex];
+
+    const timeout = setTimeout(
+      () => {
+        if (!isDeleting) {
+          setText(currentWord.substring(0, text.length + 1));
+          if (text.length + 1 === currentWord.length) {
+            setTimeout(() => setIsDeleting(true), pauseTime);
+          }
+        } else {
+          setText(currentWord.substring(0, text.length - 1));
+          if (text.length === 0) {
+            setIsDeleting(false);
+            setWordIndex((prev) => (prev + 1) % words.length);
+          }
+        }
+      },
+      isDeleting ? deletingSpeed : typingSpeed
+    );
+
+    return () => clearTimeout(timeout);
+  }, [text, isDeleting, wordIndex, words, typingSpeed, deletingSpeed, pauseTime]);
+
+  return text;
+}
 
 export default function Hero({ onEnquireClick }) {
   const heroRef = useRef(null);
+  const words = useMemo(() => ["Expertise", "Innovation", "Leadership", "Growth"], []);
+  const typedText = useTypingEffect(words, 100, 60, 2000);
 
   useEffect(() => {
     const el = heroRef.current;
@@ -22,10 +56,10 @@ export default function Hero({ onEnquireClick }) {
         display: "flex",
         alignItems: "center",
         overflow: "hidden",
-        background: "linear-gradient(135deg, #F0F7FF 0%, #E8F0FE 30%, #FFFFFF 70%, #F0F4FF 100%)",
+        background: "linear-gradient(135deg, var(--bg-blue-subtle) 0%, var(--bg-light) 30%, var(--bg-white) 70%, var(--bg-blue-subtle) 100%)",
       }}
     >
-      {/* Background decoration */}
+      {/* Animated background particles */}
       <div
         style={{
           position: "absolute",
@@ -36,6 +70,7 @@ export default function Hero({ onEnquireClick }) {
           borderRadius: "50%",
           background: "radial-gradient(circle, rgba(26,115,232,0.08) 0%, transparent 70%)",
           pointerEvents: "none",
+          animation: "float 6s ease-in-out infinite",
         }}
       />
       <div
@@ -48,6 +83,7 @@ export default function Hero({ onEnquireClick }) {
           borderRadius: "50%",
           background: "radial-gradient(circle, rgba(26,115,232,0.05) 0%, transparent 70%)",
           pointerEvents: "none",
+          animation: "float 8s ease-in-out infinite reverse",
         }}
       />
 
@@ -99,7 +135,7 @@ export default function Hero({ onEnquireClick }) {
                 animation: "pulse-glow 2s ease-in-out infinite",
               }}
             />
-            <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "#1A73E8" }}>
+            <span style={{ fontSize: "0.8rem", fontWeight: 600, color: "var(--primary)" }}>
               Enterprise Training Solutions
             </span>
           </div>
@@ -115,7 +151,21 @@ export default function Hero({ onEnquireClick }) {
             }}
           >
             Next-Gen{" "}
-            <span className="gradient-text">Expertise</span>{" "}
+            <span className="gradient-text" style={{ display: "inline-block", minWidth: "3ch" }}>
+              {typedText}
+            </span>
+            <span
+              style={{
+                display: "inline-block",
+                width: 3,
+                height: "0.9em",
+                background: "var(--primary)",
+                marginLeft: 2,
+                animation: "blink 1s step-end infinite",
+                verticalAlign: "text-bottom",
+              }}
+            />
+            <br />
             For Your Enterprise
           </h1>
 
@@ -123,7 +173,7 @@ export default function Hero({ onEnquireClick }) {
             className="animate-fade-in-up"
             style={{
               fontSize: "1.125rem",
-              color: "#475569",
+              color: "var(--text-muted)",
               lineHeight: 1.7,
               marginBottom: "2rem",
               maxWidth: "520px",
@@ -149,7 +199,7 @@ export default function Hero({ onEnquireClick }) {
               { icon: "✦", text: "Tailored Solutions" },
               { icon: "📊", text: "Industry Insights" },
               { icon: "🎯", text: "Expert Guidance" },
-            ].map((pill) => (
+            ].map((pill, i) => (
               <div
                 key={pill.text}
                 style={{
@@ -157,13 +207,15 @@ export default function Hero({ onEnquireClick }) {
                   alignItems: "center",
                   gap: "0.5rem",
                   padding: "0.5rem 1rem",
-                  background: "white",
+                  background: "var(--bg-white)",
                   borderRadius: "var(--radius-full)",
-                  boxShadow: "0 2px 8px rgba(0,0,0,0.06)",
-                  border: "1px solid #E2E8F0",
+                  boxShadow: "var(--shadow-sm)",
+                  border: "1px solid var(--border-light)",
                   fontSize: "0.875rem",
                   fontWeight: 500,
-                  color: "#334155",
+                  color: "var(--text-body)",
+                  opacity: 0,
+                  animation: `fadeInUp 0.5s ease ${0.4 + i * 0.1}s forwards`,
                 }}
               >
                 <span>{pill.icon}</span>
@@ -211,7 +263,6 @@ export default function Hero({ onEnquireClick }) {
             animationDelay: "0.3s",
           }}
         >
-          {/* Main visual card */}
           <div
             style={{
               width: "100%",
@@ -228,7 +279,6 @@ export default function Hero({ onEnquireClick }) {
               overflow: "hidden",
             }}
           >
-            {/* Pattern overlay */}
             <div
               style={{
                 position: "absolute",
@@ -239,12 +289,7 @@ export default function Hero({ onEnquireClick }) {
             />
             
             <div style={{ position: "relative", textAlign: "center" }}>
-              <div
-                style={{
-                  fontSize: "4rem",
-                  marginBottom: "1rem",
-                }}
-              >
+              <div style={{ fontSize: "4rem", marginBottom: "1rem" }}>
                 🚀
               </div>
               <h3
@@ -262,24 +307,23 @@ export default function Hero({ onEnquireClick }) {
               </p>
             </div>
 
-            {/* Floating stat cards */}
             <div
               className="animate-float"
               style={{
                 position: "absolute",
                 top: "15%",
                 right: "-10px",
-                background: "white",
+                background: "var(--bg-white)",
                 borderRadius: "var(--radius-md)",
                 padding: "0.75rem 1.25rem",
-                boxShadow: "0 8px 25px rgba(0,0,0,0.15)",
+                boxShadow: "var(--shadow-lg)",
                 zIndex: 2,
               }}
             >
               <div style={{ fontSize: "1.25rem", fontWeight: 700, color: "#1A73E8" }}>
                 10K+
               </div>
-              <div style={{ fontSize: "0.7rem", color: "#475569" }}>
+              <div style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>
                 Professionals
               </div>
             </div>
@@ -290,10 +334,10 @@ export default function Hero({ onEnquireClick }) {
                 position: "absolute",
                 bottom: "20%",
                 left: "-10px",
-                background: "white",
+                background: "var(--bg-white)",
                 borderRadius: "var(--radius-md)",
                 padding: "0.75rem 1.25rem",
-                boxShadow: "0 8px 25px rgba(0,0,0,0.15)",
+                boxShadow: "var(--shadow-lg)",
                 zIndex: 2,
                 animationDelay: "1.5s",
               }}
@@ -301,7 +345,7 @@ export default function Hero({ onEnquireClick }) {
               <div style={{ fontSize: "1.25rem", fontWeight: 700, color: "#059669" }}>
                 200+
               </div>
-              <div style={{ fontSize: "0.7rem", color: "#475569" }}>
+              <div style={{ fontSize: "0.7rem", color: "var(--text-muted)" }}>
                 Training Sessions
               </div>
             </div>
@@ -309,8 +353,10 @@ export default function Hero({ onEnquireClick }) {
         </div>
       </div>
 
-      {/* Responsive styles */}
       <style jsx>{`
+        @keyframes blink {
+          50% { opacity: 0; }
+        }
         @media (max-width: 768px) {
           .section-container {
             grid-template-columns: 1fr !important;
